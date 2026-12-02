@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Mood | Início</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO: logo, menu, busca e carrinho -->
+  <header class="cabecalho">
+    <div class="container">
+      <!-- Logo: sempre leva para a página inicial -->
+      <a class="logo" href="index.html"><span class="logo-icone"></span> PAPER MOOD</a>
+
+      <!-- Menu de navegação -->
+      <nav class="menu">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="catalogo.html">Papelaria</a>
+        <a href="catalogo.html?categoria=planners">Organização</a>
+        <a href="catalogo.html?ordem=menor">Ofertas</a>
+      </nav>
+
+      <!-- Busca e carrinho -->
+      <form class="busca" id="form-busca">
+        <input type="text" id="campo-busca" placeholder="Buscar produto">
+        <button type="submit">🔍</button>
+      </form>
+      <div class="carrinho" id="contador-carrinho">Carrinho (0)</div>
+    </div>
+  </header>
+
+  <!-- ÁREA DE DESTAQUE (hero): chamada principal da loja -->
+  <section class="destaque">
+    <div class="container">
+      <div>
+        <h1>Papelaria para deixar<br>sua rotina mais leve</h1>
+        <p>Materiais criativos para estudar, planejar e organizar seu dia.</p>
+        <a class="botao" href="catalogo.html">Conheça os produtos</a>
+      </div>
+      <div class="destaque-imagem">✏️📒🖍️</div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- CATEGORIAS: cada cartão abre o catálogo já filtrado -->
+    <section class="secao">
+      <div class="secao-topo"><h2>Compre por categoria</h2></div>
+      <div class="grade">
+        <a class="cartao-categoria" href="catalogo.html?categoria=cadernos">
+          <div class="imagem" style="background:#F4B6CE">📓</div>Cadernos
+        </a>
+        <a class="cartao-categoria" href="catalogo.html?categoria=canetas">
+          <div class="imagem" style="background:#CDB8EE">🖊️</div>Canetas
+        </a>
+        <a class="cartao-categoria" href="catalogo.html?categoria=planners">
+          <div class="imagem" style="background:#FBD9E6">🗓️</div>Planners
+        </a>
+        <a class="cartao-categoria" href="catalogo.html?categoria=adesivos">
+          <div class="imagem" style="background:#E3D6F6">⭐</div>Adesivos
+        </a>
+      </div>
+    </section>
+
+    <!-- MAIS PROCURADOS: os cartões são criados pelo script.js -->
+    <section class="secao">
+      <div class="secao-topo">
+        <h2>Mais procurados</h2>
+        <a class="link-rosa" href="catalogo.html">Ver todos os produtos &gt;</a>
+      </div>
+      <div class="grade" id="mais-procurados"></div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ: informações gerais e contato -->
+  <footer class="rodape">
+    <div class="container">
+      <div><h4>Sobre a loja</h4>Papelaria criativa para deixar sua rotina mais leve.</div>
+      <div><h4>Contato</h4>contato@papermood.com</div>
+      <div><h4>Entregas e trocas</h4>Prazo e frete informados na etapa de compra.</div>
+      <div><h4>Redes sociais</h4>@papermood</div>
+    </div>
+  </footer>
+
+  <!-- Liga o arquivo de JavaScript (sempre no final do body) -->
+  <script src="script.js"></script>
+</body>
+</html>

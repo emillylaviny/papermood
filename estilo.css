@@ -1,0 +1,357 @@
+:root {
+  --rosa: #F4B6CE;
+  --lilas: #CDB8EE;
+  --branco: #FFFFFF;
+  --cinza: #33303F;
+  --fundo-suave: #FDF0F6;   /* rosa bem clarinho para fundos */
+  --borda: #D9D3E3;
+}
+
+/* 2. RESET BÁSICO: tira margens padrão do navegador */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: var(--cinza);
+  background: var(--branco);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+/* Container: centraliza o conteúdo e limita a largura */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 3. CABEÇALHO (logo + menu + busca + carrinho) */
+.cabecalho {
+  background: var(--branco);
+  border-bottom: 2px solid var(--rosa);
+}
+
+.cabecalho .container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icone {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--lilas);
+  display: inline-block;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+  flex: 1;          /* ocupa o espaço do meio */
+}
+
+.menu a { padding: 4px 0; }
+.menu a:hover { color: #B0508A; }
+
+/* A página atual fica sublinhada em rosa */
+.menu a.ativo {
+  font-weight: 600;
+  border-bottom: 3px solid var(--rosa);
+}
+
+.busca {
+  display: flex;
+  gap: 6px;
+}
+
+.busca input {
+  padding: 8px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  font-family: inherit;
+}
+
+.busca button,
+.carrinho {
+  padding: 8px 16px;
+  border: 1px solid var(--cinza);
+  border-radius: 20px;
+  background: var(--branco);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.carrinho { font-weight: 600; background: var(--fundo-suave); }
+
+/* 4. BOTÕES */
+.botao {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cinza);
+  color: var(--branco);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.botao:hover { background: #4b4660; }
+
+.botao-contorno {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  text-align: center;
+  border: 2px solid var(--cinza);
+  border-radius: 8px;
+  background: var(--branco);
+  font-size: 14px;
+}
+.botao-contorno:hover { background: var(--rosa); }
+
+/* 5. ÁREA DE DESTAQUE (HERO) da página inicial */
+.destaque {
+  background: var(--fundo-suave);
+  padding: 50px 0;
+}
+
+.destaque .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.destaque h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.destaque p { margin-bottom: 20px; }
+
+.destaque-imagem {
+  flex: 1;
+  min-width: 260px;
+  height: 220px;
+  border-radius: 16px;
+  background: var(--lilas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+}
+
+/* 6. TÍTULOS DE SEÇÃO */
+.secao { padding: 36px 0; }
+
+.secao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.secao h2 { font-size: 20px; }
+.link-rosa { color: #B0508A; font-weight: 600; }
+
+/* 7. GRADES (grid) de categorias e produtos
+   repeat(auto-fill...) cria quantas colunas couberem na tela */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+/* Cartão de categoria */
+.cartao-categoria {
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+.cartao-categoria:hover { background: var(--fundo-suave); }
+
+/* Cartão de produto */
+.cartao-produto {
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cartao-produto h3 { font-size: 15px; }
+.preco { font-size: 14px; margin-bottom: 8px; }
+
+/* Caixa que faz o papel de "imagem ilustrativa"
+   (troque por <img src="..."> quando tiver fotos) */
+.imagem {
+  height: 130px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+/* 8. CATÁLOGO: filtros à esquerda e produtos à direita */
+.trilha { font-size: 13px; padding: 14px 0 0; color: #77728a; }
+.trilha a:hover { text-decoration: underline; }
+
+.catalogo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.catalogo-topo h1 { font-size: 30px; }
+
+.catalogo-topo select {
+  padding: 8px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.catalogo {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0 40px;
+  align-items: flex-start;
+}
+
+.filtros {
+  width: 210px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.filtros h3 { font-size: 14px; margin: 10px 0 6px; }
+.filtros label { display: block; font-size: 14px; margin-bottom: 6px; cursor: pointer; }
+.filtros button { margin-top: 16px; }
+
+.catalogo .grade { flex: 1; }
+
+.vazio { padding: 30px 0; }
+
+/* 9. DETALHE DO PRODUTO: imagem à esquerda, informações à direita */
+.produto {
+  display: flex;
+  gap: 40px;
+  padding: 20px 0 50px;
+  flex-wrap: wrap;
+}
+
+.produto-galeria { flex: 1; min-width: 280px; }
+.produto-info { flex: 1; min-width: 280px; }
+
+.imagem-grande { height: 340px; font-size: 110px; }
+
+.miniaturas { display: flex; gap: 10px; }
+.miniaturas .imagem { flex: 1; height: 70px; font-size: 26px; margin: 0; }
+
+.produto-info h1 { font-size: 30px; }
+.produto-info .preco-grande { font-size: 26px; font-weight: 700; margin: 6px 0 14px; }
+.produto-info h3 { font-size: 15px; margin-top: 12px; }
+.produto-info ul { margin-left: 20px; font-size: 14px; }
+
+.opcoes {
+  display: flex;
+  gap: 40px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.bolinhas { display: flex; gap: 8px; margin-top: 6px; }
+
+.bolinha {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+/* A cor escolhida ganha uma borda escura */
+.bolinha.selecionada { border-color: var(--cinza); }
+
+.contador {
+  display: flex;
+  margin-top: 6px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.contador button { width: 36px; border: none; background: var(--branco); font-size: 18px; cursor: pointer; }
+.contador span { width: 44px; text-align: center; line-height: 36px; }
+
+.produto-info .botao { width: 100%; padding: 14px; }
+
+.aviso-estoque { margin: 14px 0 8px; font-size: 14px; }
+
+.caixa-entrega {
+  background: var(--fundo-suave);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+}
+
+/* Mensagem rápida quando adiciona ao carrinho */
+.mensagem {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--lilas);
+  font-size: 14px;
+}
+
+/* 10. RODAPÉ */
+.rodape {
+  background: var(--cinza);
+  color: var(--branco);
+  padding: 30px 0;
+  font-size: 14px;
+}
+
+.rodape .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+.rodape h4 { color: var(--rosa); margin-bottom: 6px; }
+
+/* 11. CELULAR: em telas pequenas os filtros ficam em cima */
+@media (max-width: 700px) {
+  .catalogo { flex-direction: column; }
+  .filtros { width: 100%; }
+  .destaque h1 { font-size: 28px; }
+}

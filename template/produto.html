@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Mood | Produto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO: logo, menu, busca e carrinho -->
+  <header class="cabecalho">
+    <div class="container">
+      <!-- Logo: sempre leva para a página inicial -->
+      <a class="logo" href="index.html"><span class="logo-icone"></span> PAPER MOOD</a>
+
+      <!-- Menu de navegação -->
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html" class="ativo">Papelaria</a>
+        <a href="catalogo.html?categoria=planners">Organização</a>
+        <a href="catalogo.html?ordem=menor">Ofertas</a>
+      </nav>
+
+      <!-- Busca e carrinho -->
+      <form class="busca" id="form-busca">
+        <input type="text" id="campo-busca" placeholder="Buscar produto">
+        <button type="submit">🔍</button>
+      </form>
+      <div class="carrinho" id="contador-carrinho">Carrinho (0)</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Trilha de navegação e link para voltar (preenchida pelo script.js) -->
+    <div class="catalogo-topo" style="border:none">
+      <p class="trilha" id="trilha-produto"></p>
+      <a class="link-rosa" href="catalogo.html">&lt; Voltar ao catálogo</a>
+    </div>
+
+    <!-- Todo o conteúdo do produto é preenchido pelo script.js -->
+    <section class="produto" id="produto">
+
+      <!-- Imagem ampliada e miniaturas -->
+      <div class="produto-galeria">
+        <div class="imagem imagem-grande" id="imagem-grande"></div>
+        <div class="miniaturas">
+          <div class="imagem"></div>
+          <div class="imagem"></div>
+          <div class="imagem"></div>
+        </div>
+      </div>
+
+      <!-- Informações do produto -->
+      <div class="produto-info">
+        <h1 id="produto-nome"></h1>
+        <p class="preco-grande" id="produto-preco"></p>
+
+        <h3>Descrição</h3>
+        <p id="produto-descricao"></p>
+
+        <h3>Características</h3>
+        <ul id="produto-caracteristicas"></ul>
+
+        <!-- Cor e quantidade -->
+        <div class="opcoes">
+          <div>
+            <strong>Cor</strong>
+            <div class="bolinhas" id="cores"></div>
+          </div>
+          <div>
+            <strong>Quantidade</strong>
+            <div class="contador">
+              <button id="menos">-</button>
+              <span id="quantidade">1</span>
+              <button id="mais">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão principal de compra -->
+        <button class="botao" id="adicionar">ADICIONAR AO CARRINHO</button>
+        <p class="mensagem" id="mensagem" hidden></p>
+
+        <p class="aviso-estoque">Disponibilidade: em estoque</p>
+        <div class="caixa-entrega">
+          <strong>Informações de entrega e troca</strong><br>
+          Prazo e valor do frete serão informados na etapa de compra.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ: informações gerais e contato -->
+  <footer class="rodape">
+    <div class="container">
+      <div><h4>Sobre a loja</h4>Papelaria criativa para deixar sua rotina mais leve.</div>
+      <div><h4>Contato</h4>contato@papermood.com</div>
+      <div><h4>Entregas e trocas</h4>Prazo e frete informados na etapa de compra.</div>
+      <div><h4>Redes sociais</h4>@papermood</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

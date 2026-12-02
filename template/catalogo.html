@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Mood | Papelaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO: logo, menu, busca e carrinho -->
+  <header class="cabecalho">
+    <div class="container">
+      <!-- Logo: sempre leva para a página inicial -->
+      <a class="logo" href="index.html"><span class="logo-icone"></span> PAPER MOOD</a>
+
+      <!-- Menu de navegação -->
+      <nav class="menu">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html" class="ativo">Papelaria</a>
+        <a href="catalogo.html?categoria=planners">Organização</a>
+        <a href="catalogo.html?ordem=menor">Ofertas</a>
+      </nav>
+
+      <!-- Busca e carrinho -->
+      <form class="busca" id="form-busca">
+        <input type="text" id="campo-busca" placeholder="Buscar produto">
+        <button type="submit">🔍</button>
+      </form>
+      <div class="carrinho" id="contador-carrinho">Carrinho (0)</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Trilha de navegação (mostra onde o usuário está) -->
+    <p class="trilha"><a href="index.html">Início</a> &gt; Papelaria</p>
+
+    <!-- Título da página e ordenação -->
+    <div class="catalogo-topo">
+      <div>
+        <h1>Papelaria</h1>
+        <p>Encontre materiais para estudar, criar e se organizar.</p>
+      </div>
+      <div>
+        <label for="ordenar">Ordenar por</label><br>
+        <select id="ordenar">
+          <option value="procurados">Mais procurados</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="catalogo">
+
+      <!-- FILTROS: por categoria e por faixa de preço -->
+      <aside class="filtros">
+        <h3>Categoria</h3>
+        <label><input type="checkbox" name="categoria" value="cadernos"> Cadernos</label>
+        <label><input type="checkbox" name="categoria" value="canetas"> Canetas</label>
+        <label><input type="checkbox" name="categoria" value="planners"> Planners</label>
+        <label><input type="checkbox" name="categoria" value="adesivos"> Adesivos</label>
+
+        <h3>Faixa de preço</h3>
+        <label><input type="checkbox" name="preco" value="ate20"> Até R$ 20</label>
+        <label><input type="checkbox" name="preco" value="20a40"> R$ 20 a R$ 40</label>
+        <label><input type="checkbox" name="preco" value="acima40"> Acima de R$ 40</label>
+
+        <button class="botao-contorno" id="limpar-filtros">Limpar filtros</button>
+      </aside>
+
+      <!-- LISTA DE PRODUTOS: os cartões são criados pelo script.js -->
+      <div class="grade" id="lista-produtos"></div>
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ: informações gerais e contato -->
+  <footer class="rodape">
+    <div class="container">
+      <div><h4>Sobre a loja</h4>Papelaria criativa para deixar sua rotina mais leve.</div>
+      <div><h4>Contato</h4>contato@papermood.com</div>
+      <div><h4>Entregas e trocas</h4>Prazo e frete informados na etapa de compra.</div>
+      <div><h4>Redes sociais</h4>@papermood</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
